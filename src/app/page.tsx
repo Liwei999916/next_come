@@ -1,103 +1,163 @@
-import Image from "next/image";
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
-export default function Home() {
+export default function LoginPage() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const router = useRouter();
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsLoading(true);
+    setTimeout(() => router.push("/dashboard"), 1500);
+  };
+
   return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+    <div className="min-h-screen bg-gradient-to-br from-pink-400 to-yellow-300 flex relative overflow-hidden">
+      {/* 背景融合渐变层 */}
+      <div className="absolute inset-0 bg-gradient-to-r from-purple-500/70 via-transparent to-blue-500/70 z-0"></div>
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+      {/* TW字母logo区域 */}
+      <div className="w-1/2 flex items-center justify-center relative z-10">
+        <div className="relative text-center">
+          <div className="text-9xl font-bold tracking-tighter animate-float">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-blue-500">
+              T
+            </span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-red-500 to-purple-500 ml-4">
+              W
+            </span>
+          </div>
+          <p className="mt-4 text-xl text-white font-medium">
+            The Future Platform
+          </p>
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
+      </div>
+
+      {/* 登录表单区域 */}
+      <div className="w-1/2 flex items-center justify-center p-12 relative z-10">
+        <div className="w-full max-w-md backdrop-blur-xl bg-white/20 rounded-2xl p-10 border-2 border-white/30 shadow-xl transition-all duration-500 hover:shadow-2xl hover:bg-white/30 group relative overflow-hidden">
+          {/* 流动光效边框 */}
+          <div className="absolute inset-0 overflow-hidden rounded-2xl">
+            <div className="absolute inset-0 border-2 border-transparent group-hover:border-cyan-400/30 pointer-events-none transition-all duration-700 animate-border-pulse"></div>
+            <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400/0 via-cyan-400/20 to-cyan-400/0 opacity-0 group-hover:opacity-100 transition-all duration-700 animate-glow-flow"></div>
+          </div>
+
+          {/* 原有内容保持不变 */}
+          <div className="bg-white/5 backdrop-blur-lg rounded-2xl p-10 border border-white/10 shadow-2xl relative overflow-hidden">
+            {/* 科技感边框效果 */}
+            <div className="absolute inset-0 border-2 border-transparent group-hover:border-cyan-400/30 rounded-2xl pointer-events-none transition-all duration-700">
+              <div className="absolute -inset-1 bg-gradient-to-r from-cyan-400/0 via-cyan-400/20 to-cyan-400/0 opacity-0 group-hover:opacity-100 transition-all duration-700"></div>
+            </div>
+
+            {/* 发光效果层 */}
+            <div className="absolute inset-0 rounded-2xl bg-cyan-400/0 group-hover:bg-cyan-400/10 pointer-events-none transition-all duration-700"></div>
+
+            {/* 表单内容保持不变 */}
+            <h2 className="text-3xl font-bold text-white mb-2">欢迎回来</h2>
+            <p className="text-white/80 mb-8">请登录您的账户</p>
+
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">
+                  电子邮箱
+                </label>
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="w-full px-4 py-3 bg-white/30 border-2 border-white/40 rounded-lg text-white placeholder-white/60 focus:ring-2 focus:ring-purple-400 focus:border-transparent transition-all"
+                  placeholder="your@email.com"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium text-gray-300 mb-2">
+                  密码
+                </label>
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  className="w-full px-4 py-3 bg-white/5 border border-white/10 rounded-lg text-white placeholder-gray-400 focus:ring-2 focus:ring-cyan-400 focus:border-transparent transition-all"
+                  placeholder="••••••••"
+                  required
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className={`w-full py-3 px-4 rounded-lg font-medium text-white transition-all ${
+                  isLoading
+                    ? "bg-gray-400 cursor-not-allowed"
+                    : "bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600"
+                }`}
+              >
+                {isLoading ? "登录中..." : "登 录"}
+              </button>
+            </form>
+
+            {/* 链接颜色调整 */}
+            <div className="mt-6 text-center text-sm text-white/80">
+              <a href="#" className="hover:text-yellow-300 transition-colors">
+                忘记密码?
+              </a>
+              <span className="mx-2">•</span>
+              <a href="#" className="hover:text-green-300 transition-colors">
+                注册新账户
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 添加全局动画样式 */}
+      <style jsx global>{`
+        @keyframes float {
+          0%,
+          100% {
+            transform: translateY(0) rotate(-12deg);
+          }
+          50% {
+            transform: translateY(-20px) rotate(-12deg);
+          }
+        }
+        @keyframes border-pulse {
+          0% {
+            box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.4);
+          }
+          70% {
+            box-shadow: 0 0 0 10px rgba(34, 211, 238, 0);
+          }
+          100% {
+            box-shadow: 0 0 0 0 rgba(34, 211, 238, 0);
+          }
+        }
+        @keyframes glow-flow {
+          0% {
+            background-position: 0% 50%;
+          }
+          50% {
+            background-position: 100% 50%;
+          }
+          100% {
+            background-position: 0% 50%;
+          }
+        }
+        .animate-float {
+          animation: float 6s ease-in-out infinite;
+        }
+        .animate-border-pulse {
+          animation: border-pulse 2s infinite;
+        }
+        .animate-glow-flow {
+          background-size: 200% 200%;
+          animation: glow-flow 3s ease infinite;
+        }
+      `}</style>
     </div>
   );
 }
